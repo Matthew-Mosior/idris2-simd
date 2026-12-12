@@ -105,14 +105,17 @@ Equality writes all-one lanes for equal elements and zero otherwise.
 The typed layer's length bound prevents overflow of this widened sum.
 Empty arrays are permitted and are not dereferenced.
 
-Arrays are borrowed: this library does not allocate, free, or retain
-foreign storage. The caller must ensure valid allocation, initialization,
+Arrays are borrowed, as this library does not allocate, free, or retain
+foreign storage.
+
+The caller must ensure valid allocation, initialization,
 proper element alignment, and lifetime. Exact destination/source aliasing
 is allowed, partially overlapping buffers are not supported. State tokens
 sequence operations but do not themselves enforce unique pointer ownership
-or prevent concurrent access from other threads. Do not use these kernels
-on freed, forged, or concurrently mutated arrays. The typed wrappers do
-not validate pointer provenance or detect overlap.
+or prevent concurrent access from other threads.
+
+Do not use these kernels on freed, forged, or concurrently mutated arrays.
+The typed wrappers do not validate pointer provenance or detect overlap.
 
 ### Backend selection
 
