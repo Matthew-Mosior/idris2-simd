@@ -1,0 +1,10 @@
+[custom.all.simd]
+type = "local"
+path = "."
+ipkg = "simd.ipkg"
+test = "test/test.ipkg"
+
+[custom.all.simd-profile]
+type = "local"
+path = "profile"
+ipkg = "profile.ipkg"

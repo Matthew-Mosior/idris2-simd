@@ -1,0 +1,11 @@
+package simd-test
+
+version    = 0.1.0
+authors    = "Matthew-Mosior"
+sourcedir  = "src"
+depends    = base
+           , simd
+           , cptr
+           , ref1
+main       = Main
+executable = simd-test

@@ -1,0 +1,12 @@
+package simd-profile
+
+version    = 0.1.0
+authors    = "Matthew-Mosior"
+sourcedir  = "src"
+depends    = base
+           , simd
+           , cptr
+           , profiler
+           , ref1
+main       = Main
+executable = simd-profile

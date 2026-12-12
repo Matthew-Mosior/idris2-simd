@@ -1,0 +1,22 @@
+package simd
+
+authors    = "Matthew-Mosior"
+brief      = "Portable bulk SIMD operations on C arrays"
+license    = "BSD-3 Clause"
+version    = 0.1.0
+sourcedir  = "src"
+depends    = base
+           , cptr
+           , ref1
+modules    = Data.SIMD
+           , Data.SIMD.Arithmetic
+           , Data.SIMD.Bitwise
+           , Data.SIMD.Comparison
+           , Data.SIMD.Reduction
+           , Data.SIMD.Search
+           , System.SIMD
+           , System.SIMD.Prim
+           , System.SIMD.Types
+           , System.SIMD.Capabilities
+prebuild   = "make -C support"
+preinstall = "make -C support install"
