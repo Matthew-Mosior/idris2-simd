@@ -9,9 +9,20 @@ LIBDIR = "$(INSTALLDIR)/lib"
 CC ?= cc
 CFLAGS ?= -O3 -Wall -Wextra -Wpedantic
 CPPFLAGS ?=
+LDFLAGS ?=
 BACKEND ?= simde
 
+override LDFLAGS += -fuse-ld=lld
+
 UNAME := $(shell uname -s)
+
+ifeq ($(UNAME),Darwin)
+LLD_PREFIX ?= $(shell brew --prefix lld 2>/dev/null)
+
+ifneq ($(strip $(LLD_PREFIX)),)
+override LDFLAGS += --ld-path="$(LLD_PREFIX)/bin/ld64.lld"
+endif
+endif
 
 ifeq ($(BACKEND),simde)
 CPPFLAGS += -DSIMD_USE_SIMDE
