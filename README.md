@@ -43,10 +43,7 @@ Debian/Ubuntu or `brew install simde` on macOS, or place an upstream SIMDe
 checkout on the include path.
 
 ```sh
-make -C support test-c
-make -C support install
-pack build simd
-pack test simd
+pack build
 ```
 
 For a nonstandard header location, set `CPATH` to the directory containing
@@ -55,9 +52,7 @@ For a nonstandard header location, set `CPATH` to the directory containing
 To build without SIMDe:
 
 ```sh
-make -C support BACKEND=scalar test-c
-BACKEND=scalar pack build simd
-BACKEND=scalar pack test simd
+BACKEND=scalar pack build
 ```
 
 ## API
