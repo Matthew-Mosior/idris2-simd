@@ -31,9 +31,14 @@ flowchart TD
 
 ## Building
 
-Requirements: Idris2 with Chez, pack, a C11 compiler, GNU make, and SIMDe
-headers (unless building the scalar backend). Linux and macOS are the
-initial build targets. Install SIMDe with `apt install libsimde-dev` on
+Requirements:
+- chez scheme
+- pack
+- a C11 compiler
+- GNU make
+- SIMDe headers (unless building the scalar backend)
+
+Linux and macOS are the initial build targets. Install SIMDe with `apt install libsimde-dev` on
 Debian/Ubuntu or `brew install simde` on macOS, or place an upstream SIMDe
 checkout on the include path.
 
@@ -45,8 +50,7 @@ pack test simd
 ```
 
 For a nonstandard header location, set `CPATH` to the directory containing
-`simde/`. The pack collection must contain compatible `cptr` and `ref1`
-packages. No collection is pinned in this initial release.
+`simde/`.
 
 To build without SIMDe:
 
@@ -55,13 +59,6 @@ make -C support BACKEND=scalar test-c
 BACKEND=scalar pack build simd
 BACKEND=scalar pack test simd
 ```
-
-The native sources and Makefile reside in `support/`. Run the commands
-above from the repository root. The package hooks install the shared library in `lib/`, following the
-cptr packaging convention. If the loader cannot find the library when
-running directly, add the absolute `lib` directory to `LD_LIBRARY_PATH`
-(Linux) or `DYLD_LIBRARY_PATH` (macOS). Pack-managed library staging and
-Idris compilation have not yet been verified in this environment.
 
 ## API
 
