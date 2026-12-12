@@ -47,7 +47,7 @@ pack build
 ```
 
 For a nonstandard header location, set `CPATH` to the directory containing
-`simde/`.
+`simde`.
 
 To build without SIMDe:
 
