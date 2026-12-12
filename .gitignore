@@ -1,0 +1,4 @@
+build/
+support/.native/
+support/simd-idris.so
+support/simd-idris.dylib
