@@ -4,7 +4,7 @@ Portable bulk SIMD operations for Idris2, backed by
 [SIMDe](https://github.com/simd-everywhere/simde) and a scalar fallback.
 The library works directly with foreign arrays from
 [cptr](https://github.com/stefan-hoeck/idris2-cptr), using linear
-state tokens, provided by the [ref1](https://github.com/stefan-hoeck/idris2-ref1),
+state tokens (provided by [ref1](https://github.com/stefan-hoeck/idris2-ref1))
 to sequence operations without copying the input buffers.
 
 > [!NOTE]
