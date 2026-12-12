@@ -33,7 +33,7 @@ flowchart TD
 
 Requirements:
 - chez scheme
-- pack
+- [pack](https://github.com/stefan-hoeck/idris2-pack)
 - a C11 compiler
 - GNU make
 - SIMDe headers (unless building the scalar backend)
