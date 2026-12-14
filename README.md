@@ -12,29 +12,6 @@ to sequence operations without copying the input buffers.
 > and [idris2-cptr](https://github.com/stefan-hoeck/idris2-cptr),
 > so you may want to familiarize yourself with these two first.
 
-## Features
-
-- Portable 128-bit SIMD kernels with scalar tail handling.
-- Equal-length, element-typed arrays in the high-level API.
-- One foreign call per bulk operation.
-- Modular unsigned arithmetic, bitwise operations and equality masks.
-- Widened summation, first-byte search and byte counting.
-- Scalar reference backend, C correctness tests and benchmark programs.
-- Compile-time backend selection and ABI version reporting.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[Data.SIMD] --> B[Typed CArray operations]
-    B --> C[System.SIMD.Prim]
-    D[System.SIMD raw IO API] --> C
-    C --> E[simd-idris C library]
-    E --> F[SIMDe kernels]
-    E --> G[Scalar fallback]
-    H[System.SIMD.Capabilities] --> C
-```
-
 ## Building
 
 Requirements:
@@ -59,6 +36,38 @@ To build without SIMDe:
 
 ```sh
 BACKEND=scalar pack build
+```
+
+## Installation
+
+Install the `simd` package through
+[pack-db](https://github.com/idris-community/idris2-pack-db):
+
+```sh
+pack install simd
+```
+
+## Features
+
+- Portable 128-bit SIMD kernels with scalar tail handling.
+- Equal-length, element-typed arrays in the high-level API.
+- One foreign call per bulk operation.
+- Modular unsigned arithmetic, bitwise operations and equality masks.
+- Widened summation, first-byte search and byte counting.
+- Scalar reference backend, C correctness tests and benchmark programs.
+- Compile-time backend selection and ABI version reporting.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[Data.SIMD] --> B[Typed CArray operations]
+    B --> C[System.SIMD.Prim]
+    D[System.SIMD raw IO API] --> C
+    C --> E[simd-idris C library]
+    E --> F[SIMDe kernels]
+    E --> G[Scalar fallback]
+    H[System.SIMD.Capabilities] --> C
 ```
 
 ## API
