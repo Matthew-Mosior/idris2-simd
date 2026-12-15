@@ -10,7 +10,7 @@ to sequence operations without copying the input buffers.
 > [!NOTE]
 > The implementation uses [idris2-ref1](https://github.com/stefan-hoeck/idris2-ref1)
 > and [idris2-cptr](https://github.com/stefan-hoeck/idris2-cptr),
-> so you may want to familiarize yourself with these two first.
+> so you may want to familiarize yourself with these two libraries first.
 
 ## Building
 
