@@ -16,7 +16,7 @@ to sequence operations without copying the input buffers.
 
 Requirements:
 - chez scheme
-- [pack](https://github.com/stefan-hoeck/idris2-pack)
+- [pack](https://github.com/idris-community/idris2-pack)
 - a C11 compiler
 - GNU make
 - SIMDe headers (unless building the scalar backend)
